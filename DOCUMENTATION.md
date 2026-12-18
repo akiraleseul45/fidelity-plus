@@ -74,7 +74,7 @@ Principes de conception :
 
 ### 2.3 Administrateur
 
-Il n'y a pas d'interface d'administration. L'administrateur (boîte `fidelity.plus45@gmail.com`) :
+Il n'y a pas d'interface d'administration. L'administrateur (adresse définie par la variable `ADMIN_EMAIL`) :
 
 - reçoit un email à chaque nouvelle inscription de commerçant, avec toutes les informations saisies ;
 - reçoit une copie cachée (BCC) de chaque email de bienvenue envoyé aux clients et aux pros, ce qui constitue un historique de tous les codes envoyés ;
@@ -435,7 +435,7 @@ Ordre de préférence automatique dans `mailer.js` :
 2. **Resend** si `RESEND_API_KEY` est défini — conservé en secours ; en mode bac à sable il ne peut écrire qu'à l'adresse du titulaire du compte.
 3. **SMTP Gmail** si `SMTP_USER` / `SMTP_PASS` sont définis — fonctionne en local, mais Render bloque le port SMTP.
 
-Expéditeur en production : **Fidelity Plus &lt;fidelity.plus45@gmail.com&gt;** (adresse vérifiée dans Brevo).
+Expéditeur en production : **Fidelity Plus**, avec l'adresse définie par `MAIL_FROM` (vérifiée dans Brevo).
 
 ### 10.2 Emails envoyés
 
@@ -462,7 +462,7 @@ Offre gratuite Brevo : **300 emails par jour**. Une inscription client consomme 
 | Frontend | Vercel | projet `fidelity-plus` | Hobby (gratuit) |
 | API | Render | service web `fidelity-api 2`, région Francfort | Free |
 | Base de données | Supabase | projet `fidelity-plus 2`, eu-west-3 (Paris), Postgres 17 | Free |
-| Emails | Brevo | compte de `zenightmare45@gmail.com` | Free (300 / jour) |
+| Emails | Brevo | compte du projet | Free (300 / jour) |
 | Maintien en éveil | cron-job.org | tâche « Fidelity Plus - anti-sleep » | Gratuit |
 | Code | GitHub | `akiraleseul45/fidelity-plus` | Gratuit |
 
@@ -567,15 +567,6 @@ Les limites de débit sont désactivées pendant les tests.
 | Taille de l'espace des codes clients | 90 000 combinaisons. Avec beaucoup de comptes, un code tapé au hasard a une chance non négligeable de correspondre à un compte existant. La limite de 10 essais / 15 min / IP freine fortement mais n'empêche pas une attaque répartie sur de nombreuses IP. | Passer à 6 chiffres ou plus, ou ajouter une limite globale sur les échecs de connexion. |
 | Limitation de débit | En mémoire, réinitialisée à chaque redémarrage de Render. | Stockage partagé (Redis) si plusieurs instances. |
 | Suppression de compte | L'email est effacé mais le pseudonyme et l'historique de points restent en base. | Anonymiser aussi le pseudonyme. |
-| Secrets exposés pendant la mise en place | Le mot de passe d'application Gmail, des secrets JWT de développement et les clés d'API ont transité dans des conversations. | Régénérer le mot de passe d'application Gmail et la clé Brevo, et révoquer les clés Resend inutilisées. |
-
-### Ménage à faire dans les comptes
-
-- Render : l'ancien service **`fidelity-api`** (`fidelity-api-6sgx.onrender.com`) est un doublon inutilisé.
-- Vercel : le projet **`fidelity-plus2`** est un doublon inutilisé.
-- Supabase : le projet **« akiraleseul45's Project »** est en pause et inutilisé.
-- Resend : les clés `Onboarding`, `fidelity-plus-prod` et `fidelity-plus-prod-v2` ne servent plus depuis le passage à Brevo.
-- Base de production : plusieurs comptes de test (« TestResend », « BrevoTest », etc.) ont été créés pendant la mise en route.
 
 ### Évolutions possibles
 
